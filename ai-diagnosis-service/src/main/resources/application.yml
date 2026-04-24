@@ -1,0 +1,39 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ai-diagnosis-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/meditrack_diagnosis
+      database: meditrack_diagnosis
+  kafka:
+    bootstrap-servers: localhost:9092
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-openai-api-key-here}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.3     # Lower temp = more factual, less creative
+          max-tokens: 1000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.meditrack: INFO
+    org.springframework.ai: DEBUG
