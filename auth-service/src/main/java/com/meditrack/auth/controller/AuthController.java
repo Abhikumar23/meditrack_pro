@@ -20,7 +20,9 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthDto.AuthResponse> register(
             @Valid @RequestBody AuthDto.RegisterRequest request) {
+                
         log.info("Register request for email: {}", request.getEmail());
+
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
     }
 

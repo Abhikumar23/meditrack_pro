@@ -19,8 +19,11 @@ public class NotificationConsumer {
 
     @KafkaListener(topics = "patient-events", groupId = "notification-service-group")
     public void consumePatientEvent(String message) {
+
         try {
+            
             Map<?, ?> event = objectMapper.readValue(message, Map.class);
+
             String eventType = (String) event.get("eventType");
             Long patientId = Long.valueOf(event.get("patientId").toString());
             String patientName = (String) event.get("patientName");

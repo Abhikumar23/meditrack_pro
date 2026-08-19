@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>auth-service</artifactId>
-    <n>Auth Service - JWT Authentication</n>
+    <name>Auth Service - JWT Authentication</name>
 
     <dependencies>
         <dependency>

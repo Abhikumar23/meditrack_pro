@@ -42,9 +42,12 @@ public class AuthService {
         this.authenticationManager = authenticationManager;
         this.redisTemplate = redisTemplate;
     }
+
     @Transactional
     public AuthDto.AuthResponse register(AuthDto.RegisterRequest request) {
+
         if (userRepository.existsByEmail(request.getEmail())) {
+
             throw new IllegalArgumentException("Email already registered: " + request.getEmail());
         }
 
@@ -57,13 +60,16 @@ public class AuthService {
                 .build();
 
         User savedUser = userRepository.save(user);
+
         log.info("New user registered: {} with role: {}", savedUser.getEmail(), savedUser.getRole());
 
         return generateAuthResponse(savedUser);
     }
 
     public AuthDto.AuthResponse login(AuthDto.LoginRequest request) {
+
         authenticationManager.authenticate(
+
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
 
@@ -71,10 +77,12 @@ public class AuthService {
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         log.info("User logged in: {}", user.getEmail());
+
         return generateAuthResponse(user);
     }
 
     public AuthDto.AuthResponse refreshToken(AuthDto.RefreshTokenRequest request) {
+
         String refreshToken = request.getRefreshToken();
 
         if (!jwtUtil.isTokenValid(refreshToken)) {
@@ -85,6 +93,7 @@ public class AuthService {
 
         // Check if refresh token exists in Redis
         String storedToken = redisTemplate.opsForValue().get(REFRESH_TOKEN_PREFIX + email);
+
         if (!refreshToken.equals(storedToken)) {
             throw new IllegalArgumentException("Refresh token expired or invalidated");
         }
@@ -104,7 +113,9 @@ public class AuthService {
     }
 
     private AuthDto.AuthResponse generateAuthResponse(User user) {
+
         String accessToken = jwtUtil.generateAccessToken(user);
+        
         String refreshToken = jwtUtil.generateRefreshToken(user);
 
         // Store refresh token in Redis with 7 days expiry

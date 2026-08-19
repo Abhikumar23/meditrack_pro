@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>notification-service</artifactId>
-    <n>Notification Service - Kafka Consumer</n>
+    <name>Notification Service - Kafka Consumer</name>
 
     <dependencies>
         <dependency>

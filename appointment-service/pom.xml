@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>appointment-service</artifactId>
-    <n>Appointment Service</n>
+    <name>Appointment Service</name>
 
     <dependencies>
         <dependency>

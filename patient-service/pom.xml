@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>patient-service</artifactId>
-    <n>Patient Service - Patient Management</n>
+    <name>Patient Service - Patient Management</name>
 
     <dependencies>
         <dependency>

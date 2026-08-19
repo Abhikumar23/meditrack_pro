@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>ai-diagnosis-service</artifactId>
-    <n>AI Diagnosis Service - Spring AI powered symptom analysis</n>
+    <name>AI Diagnosis Service - Spring AI powered symptom analysis</name>
 
     <repositories>
         <repository>

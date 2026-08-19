@@ -46,6 +46,7 @@ public class NotificationService {
     }
 
     public List<Notification> getPatientNotifications(Long patientId) {
+        
         return notificationRepository.findByPatientIdOrderByCreatedAtDesc(patientId);
     }
 
